@@ -1,0 +1,13 @@
+[project]
+name = "first-news-app"
+version = "0.1.0"
+description = "First News App tutorial for JOUR328O/628O, News Applications"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "flask>=3.1.3",
+    "frozen-flask>=1.0.2",
+    "ghp-import>=2.1.0",
+]
+
+[tool.uv]
+package = false

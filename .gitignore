@@ -1,6 +1,19 @@
-.DS_Store
-.coverage
-*#
-*.db
+# Secrets. Never commit these.
+.env
+
+# Python
+.venv/
+__pycache__/
 *.pyc
-docs/_build
+
+# The published copy of the app. Rebuild it with: uv run freeze.py
+build/
+
+# Finished versions and teaching notes. Not for the public repository.
+instructor/
+
+# Documentation build
+docs/_build/
+
+*.db
+.DS_Store

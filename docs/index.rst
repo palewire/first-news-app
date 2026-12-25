@@ -6,6 +6,12 @@ First News App
 
 A step-by-step guide to publishing a simple news application.
 
+.. note::
+
+    This is an older version of the tutorial, kept for reference. The current version, for Spring 2027, is in `the tutorial's GitHub repository <https://github.com/NewsAppsUMD/first-news-app-umd>`_. It uses different data and different setup steps.
+
+    If the calls on this page touch your own life or someone else's, the 988 Suicide & Crisis Lifeline offers free help with substance use, any time. Call or text 988.
+
 This tutorial will walk you through the process of building an interactive data visualization
 from a structured dataset. You will get hands-on experience in every stage of the
 development process, writing Python, HTML and JavaScript while recording it in Git's
@@ -17,7 +23,6 @@ What you will make
 
 By the end of this lesson, you will publish an interactive database and map
 of one week's worth of 911 calls reporting overdoses in Baltimore City from 2022.
-You will do this with an improved version of the 911 call data that
 
 A working example of what you'll make can be found at `https://newsappsumd.github.io/first-news-app-dwillis/build/index.html <https://newsappsumd.github.io/first-news-app-dwillis/build/index.html>`_
 
@@ -149,7 +154,7 @@ Here's what you should see. A website with nothing to show.
 
 .. image:: /_static/hello-flask-404.png
 
-Next we'll put a page there. Our goal is to publish the complete list of people who died during the riots using a template. We will call that template "index.html".
+Next we'll put a page there. Our goal is to publish the complete list of 911 calls using a template. We will call that template "index.html".
 
 Before we do that, return to your command-line interface and stop your webserver by hitting the combination of ``CTRL-C``. You should now again at the standard command-line interface.
 
@@ -234,7 +239,7 @@ command line and committing these changes to your Git repository.
 
 .. note::
 
-    To get the terminal back up, you will either need to quit out of ``app.py`` by hitting ``CTRL-C``, or open a second terminal and do additional work there. If you elect to open a second terminal, which is recommended, make sure to check into the virtualenv by repeating the ``. bin/activate`` part of :ref:`activate`. If you choose to quit out of ``app.py``, you will need to turn it back on later by calling ``python app.py`` where appropriate.
+    To get the terminal back up, you will either need to quit out of ``app.py`` by hitting ``CTRL-C``, or open a second terminal and do additional work there. If you elect to open a second terminal, which is recommended, you can leave the server running in the first one. If you choose to quit out of ``app.py``, you will need to turn it back on later by calling ``python app.py`` where appropriate.
 
     As we progress through this lesson, you will need to continually do this to switch between the server and terminal. We no longer be instructing to do it each time from here on.
 
@@ -326,7 +331,7 @@ Open up the file path for reading with Python using the built-in `open <https://
 
     def get_csv():
         csv_path = './static/balt911.csv'
-        csv_file = open(csv_path, 'rb')
+        csv_file = open(csv_path, 'r')
 
     @app.route("/")
     def index():
@@ -348,7 +353,7 @@ Pass it into the csv module's `DictReader <https://docs.python.org/3/library/csv
 
     def get_csv():
         csv_path = './static/balt911.csv'
-        csv_file = open(csv_path, 'rb')
+        csv_file = open(csv_path, 'r')
         csv_obj = csv.DictReader(csv_file)
 
     @app.route("/")
@@ -375,7 +380,7 @@ A quirk of CSV objects is that once they're used they disappear. There's a good 
 
     def get_csv():
         csv_path = './static/balt911.csv'
-        csv_file = open(csv_path, 'rb')
+        csv_file = open(csv_path, 'r')
         csv_obj = csv.DictReader(csv_file)
         csv_list = list(csv_obj)
 
@@ -399,7 +404,7 @@ Close the function by returning the csv list.
 
     def get_csv():
         csv_path = './static/balt911.csv'
-        csv_file = open(csv_path, 'rb')
+        csv_file = open(csv_path, 'r')
         csv_obj = csv.DictReader(csv_file)
         csv_list = list(csv_obj)
         return csv_list
@@ -460,7 +465,7 @@ If it isn't already running, return the command line, restart your test server a
 
 .. image:: /_static/hello-html-dump2.png
 
-Now we'll use Jinja to sculpt the data in ``index.html`` to create `an HTML table <https://www.w3schools.com/html/html_tables.asp>`_ that lists all the names. Flask's templating language allows us to loop through the data list and print out a row for each record.
+Now we'll use Jinja to sculpt the data in ``index.html`` to create `an HTML table <https://www.w3schools.com/html/html_tables.asp>`_ that lists all the locations. Flask's templating language allows us to loop through the data list and print out a row for each record.
 
 .. code-block:: jinja
     :emphasize-lines: 6-15
@@ -472,7 +477,7 @@ Now we'll use Jinja to sculpt the data in ``index.html`` to create `an HTML tabl
             <h1>One Week of Baltimore 911 Overdose Calls</h1>
             <table border=1 cellpadding=7>
                 <tr>
-                    <th>Name</th>
+                    <th>Location</th>
                 </tr>
                 {% for obj in object_list %}
                 <tr>
@@ -530,7 +535,7 @@ Then commit your work.
     $ git commit -m "Created basic table"
     $ git push origin main
 
-Next we're going to create a unique "detail" page dedicated to each person. Start by returning to ``app.py`` in your text editor and adding the URL and template that will help make this happen.
+Next we're going to create a unique "detail" page dedicated to each call. Start by returning to ``app.py`` in your text editor and adding the URL and template that will help make this happen.
 
 .. code-block:: python
     :emphasize-lines: 19-23
@@ -572,7 +577,7 @@ Create a new file in your templates directory called ``detail.html`` for it to c
     # in the terminal:
     $ touch templates/detail.html
 
-Put something simple in it with your text editor. We'll use the same templating language as above to print out the row id for each page.he
+Put something simple in it with your text editor. We'll use the same templating language as above to print out the row id for each page.
 
 .. code-block:: html
 
@@ -586,7 +591,7 @@ Then, if it's not running, restart your test server and use your browser to visi
 
 .. image:: /_static/hello-html-hello-detail2.png
 
-To customize the page for each person, we will need to connect the ``call_number`` in the URL with the ``callNumber`` column in the CSV data file.
+To customize the page for each call, we will need to connect the ``call_number`` in the URL with the ``callNumber`` column in the CSV data file.
 
 First, return to ``app.py`` and pull the CSV data into the ``detail`` view.
 
@@ -912,9 +917,8 @@ Reload the root URL of your site at `localhost:5000 <http://localhost:5000/>`_.
 Loop through the CSV data and format it as a `GeoJSON <https://en.wikipedia.org/wiki/GeoJSON>`_ object, which Leaflet can easily load.
 
 .. code-block:: html
-    :emphasize-lines: 40-59
+    :emphasize-lines: 39-58
 
-    <!doctype html>
     <!doctype html>
     <html lang="en">
     <head>
@@ -1055,7 +1059,7 @@ Reload the page and click a pin.
 
 .. image:: /_static/hello-js-popup.png
 
-Now wrap the name in a hyperlink to that person's detail page.
+Now wrap the name in a hyperlink to that call's detail page.
 
 .. code-block:: html
     :emphasize-lines: 58-66
@@ -1319,7 +1323,7 @@ method will create the URL for us.
 Before we start styling the page, let's do a little reorganization of the HTML
 to make a little more like a news site.
 
-First, download this `UMD logo <https://raw.githubusercontent.com/NewsAppsUMD/first-news-app-umd/master/static/shell.png>`_
+First, download this `UMD logo <https://raw.githubusercontent.com/NewsAppsUMD/first-news-app-umd/main/docs/_static/archive/shell.png>`_
 and throw in the ``static`` directory. We'll add that as an image in a new
 navigation bar at the top of the site, then zip up the headline and move it above the map with
 with a new byline.
@@ -1416,7 +1420,7 @@ of the page.
         margin: 0 auto;
         padding: 0;
         font-family: Verdana, sans-serif;
-        background-color: ##F2EFEC;
+        background-color: #F2EFEC;
         max-width: 1200px;
     }
     nav {
@@ -1576,7 +1580,7 @@ that will drop columns from the table on smaller devices.
         margin: 0 auto;
         padding: 0;
         font-family: Verdana, sans-serif;
-        background-color: ##F2EFEC;
+        background-color: #F2EFEC;
         max-width: 1200px;
     }
     nav {
@@ -1657,7 +1661,7 @@ when visited by a mobile phone.
 We can punch up the map markers by replacing the Leaflet default pins with custom
 designs from the `Mapbox's open-source Maki set <https://www.mapbox.com/maki/>`_.
 
-Download `these <https://github.com/NewsAppsUMD/first-news-app-umd/blob/master/static/marker-24.png>`_ `two <https://github.com/NewsAppsUMD/first-news-app-umd/blob/master/static/marker-24%402x.png>`_
+Download `these <https://github.com/NewsAppsUMD/first-news-app-umd/blob/main/docs/_static/archive/marker-24.png>`_ `two <https://github.com/NewsAppsUMD/first-news-app-umd/blob/main/docs/_static/archive/marker-24%402x.png>`_
 black pin images and add them to your ``static`` directory.
 
 Now expand our Leaflet JavaScript code to substitute these images for the defaults.
